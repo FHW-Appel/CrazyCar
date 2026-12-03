@@ -29,7 +29,7 @@ curl -Lo "${VSCODE_INSTALLER_FILENAME}" https://go.microsoft.com/fwlink/?LinkID=
 
 # Install VS Code without it asking for the key to be added, i.e. silent mode
 echo "code code/add-microsoft-repo boolean true" | sudo debconf-set-selections
-sudo apt install ./"${VSCODE_INSTALLER_FILENAME}"
+sudo apt install - y ./"${VSCODE_INSTALLER_FILENAME}"
 
 # Remove VS code installer
 rm "${VSCODE_INSTALLER_FILENAME}"
@@ -54,6 +54,9 @@ sudo adduser $USER dialout
 # As we have installed the extensions for the admin account, we need to copy /home/$USER/.vscode to the
 # /home/$LAPTOP_USERNAME/ location for all extensions to be available to the student user account
 sudo cp -fR "/home/${USER}/.vscode" "/home/${LAPTOP_USERNAME}"
+
+# Make the user the owner of the copied directory
+ sudo chown --reference "/home/${LAPTOP_USERNAME}" -R "/home/${LAPTOP_USERNAME}/.vscode"
 
 
 # ============== Copy udev rules ===============
