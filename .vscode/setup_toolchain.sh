@@ -29,7 +29,7 @@ curl -Lo "${VSCODE_INSTALLER_FILENAME}" https://go.microsoft.com/fwlink/?LinkID=
 
 # Install VS Code without it asking for the key to be added, i.e. silent mode
 echo "code code/add-microsoft-repo boolean true" | sudo debconf-set-selections
-sudo apt install - y ./"${VSCODE_INSTALLER_FILENAME}"
+sudo apt install -y ./"${VSCODE_INSTALLER_FILENAME}"
 
 # Remove VS code installer
 rm "${VSCODE_INSTALLER_FILENAME}"
