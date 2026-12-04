@@ -299,7 +299,7 @@ AVRDUDE_BURN_FUSES = -U lfuse:w:0xE4:m -U hfuse:w:0xD9:m
 #AVRDUDE_VERBOSE = -v -v
 
 # AVRDUDE_FLAGS = -p $(MCU) -P $(AVRDUDE_PORT) -c $(AVRDUDE_PROGRAMMER) -e
-AVRDUDE_FLAGS = -p $(MCU) -c $(AVRDUDE_PROGRAMMER) -e
+AVRDUDE_FLAGS = -p $(MCU) -c $(AVRDUDE_PROGRAMMER) -b $(BAUDRATE) -e
 AVRDUDE_FLAGS += $(AVRDUDE_NO_VERIFY)
 AVRDUDE_FLAGS += $(AVRDUDE_VERBOSE)
 AVRDUDE_FLAGS += $(AVRDUDE_ERASE_COUNTER)
@@ -485,7 +485,7 @@ program: find-serial-port $(TARGET).hex $(TARGET).eep
 
 ## Brennt die Fuses auf den CrazyCar Atmega32
 fuses: find-serial-port
-	$(AVRDUDE) -c $(AVRDUDE_PROGRAMMER) -p $(MCU) -P $(AVRDUDE_PORT) $(AVRDUDE_BURN_FUSES)
+	$(AVRDUDE) -P $(AVRDUDE_PORT) -p $(MCU) -c $(AVRDUDE_PROGRAMMER) -b $(BAUDRATE)   $(AVRDUDE_BURN_FUSES)
 
 
 # Generate avr-gdb config/init file which does the following:
